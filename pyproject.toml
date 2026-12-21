@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "citewise"
+version = "1.0.0"
+description = "Multi-agent research assistant (CrewAI) with structured outputs, a deterministic report reward and a UCB bandit feedback loop."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10,<3.14"
+dependencies = ["crewai[tools]==1.4.1", "pydantic>=2.7", "pyyaml>=6.0", "matplotlib>=3.8", "numpy>=1.26", "mcp>=1.10,<2"]
+
+[project.optional-dependencies]
+local = ["crewai[litellm]==1.4.1"]
+dev = ["pytest>=8", "pytest-cov>=5", "pre-commit>=3.7", "ruff>=0.6"]
+
+[project.scripts]
+citewise = "citewise.main:cli"
+citewise-eval = "citewise.evaluate:main"
+citewise-mcp = "citewise.mcp_server:main"
+run_crew = "citewise.main:run_default"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/citewise"]
+
+[tool.crewai]
+type = "crew"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501", "B905", "SIM108"]

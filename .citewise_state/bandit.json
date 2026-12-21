@@ -1,0 +1,14 @@
+{
+  "focused": {
+    "n": 1,
+    "mean": 0.8938
+  },
+  "balanced": {
+    "n": 3,
+    "mean": 0.98
+  },
+  "thorough": {
+    "n": 0,
+    "mean": 0.0
+  }
+}

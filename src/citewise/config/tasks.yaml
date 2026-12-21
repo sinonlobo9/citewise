@@ -1,0 +1,42 @@
+controller_planning_task:
+  description: >
+    Research question: "{user_query}".
+    Produce (1) 3-6 sub-questions, (2) a step plan for the research, analysis and writing
+    agents, and (3) at least three risks (no sources, conflicting information, low-quality
+    data) with a fallback for each. If the question is empty, nonsensical or too vague to
+    research, say so clearly and propose a sharper version of it.
+  expected_output: Sections "Sub-questions", "Plan" and "Risks", in plain text.
+  agent: research_orchestrator
+
+research_task:
+  description: >
+    Using the plan, search the web for "{user_query}" and read the most promising pages.
+    Return up to {n_sources} sources. Each needs a title, the exact URL, and a 1-3 sentence
+    snippet that states a concrete fact from that page. Prefer distinct websites. If you
+    find fewer good sources, return what you have and explain why in "note".
+  expected_output: A JSON object matching the SourceList schema.
+  agent: web_research_specialist
+  context: [controller_planning_task]
+
+analysis_task:
+  description: >
+    Using only the sources from the research task (refer to them as [1], [2], ... in the
+    order listed), write "## Key Findings" as bullet points and "## Synthesis" as a 5-10
+    sentence paragraph covering agreements, disagreements and the strength of evidence.
+    If there are no sources, say so and suggest better search terms instead of answering
+    from memory.
+  expected_output: Markdown with "## Key Findings" and "## Synthesis", every claim cited as [n].
+  agent: evidence_synthesizer_and_analyst
+  context: [controller_planning_task, research_task]
+
+writer_task:
+  description: >
+    Write the final report for "{user_query}" in Markdown, {min_words}-{max_words} words
+    excluding references, with these sections: "# <Title>", "## Abstract", "## Table of
+    Contents", two to four topical sections, "## Key Takeaways", "## Limitations and Future
+    Work" and "## References". Keep the analysis citations [n]. Build the References section
+    by calling the citation_builder tool with the sources JSON from the research task, and
+    paste its output unchanged at the end. Do not invent sources or URLs.
+  expected_output: The complete Markdown report and nothing else.
+  agent: technical_research_writer
+  context: [controller_planning_task, research_task, analysis_task]

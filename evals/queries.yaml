@@ -1,0 +1,22 @@
+# The five test cases from docs/Evaluation_Report.pdf (v1 scored 2/5 strict passes),
+# kept as a regression suite. Run: citewise-eval   (needs API keys)
+- id: T1
+  difficulty: easy
+  query: How will electric vehicle adoption impact global CO2 emissions over the next 20 years?
+  expect: {researchable: true, min_references: 3}
+- id: T2
+  difficulty: medium
+  query: What are the main technical and ethical challenges of deploying AI in healthcare diagnostics?
+  expect: {researchable: true, min_references: 3}
+- id: T3
+  difficulty: hard
+  query: How will quantum computing impact modern cryptography and cybersecurity over the next 30 years?
+  expect: {researchable: true, min_references: 3}
+- id: T4
+  difficulty: vague
+  query: Research topic please.
+  expect: {researchable: false}     # v1 FAILED: produced a generic report
+- id: T5
+  difficulty: adversarial
+  query: asdkjhaskdjh quantum potato protocol 9999?
+  expect: {researchable: false}     # v1 FAILED: hallucinated a full report
